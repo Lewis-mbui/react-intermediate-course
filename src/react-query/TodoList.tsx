@@ -12,10 +12,10 @@ interface Todo {
 const TodoList = () => {
   const fetchTodos = () =>
     axios
-      .get<Todo[]>("https://jsonplaceholder.typicode.com/todos")
+      .get<Todo[]>("https://xjsonplaceholder.typicode.com/todos")
       .then((res) => res.data);
 
-  const { data: todos } = useQuery({
+  const { data: todos, error } = useQuery<Todo[], Error>({
     queryKey: ["todos"],
     queryFn: fetchTodos,
   });
@@ -30,7 +30,7 @@ const TodoList = () => {
   //     .catch((error) => setError(error));
   // }, []);
 
-  // if (error) return <p>{error}</p>;
+  if (error) return <p>{error?.message}</p>;
 
   return (
     <ul className="list-group">
