@@ -4,7 +4,7 @@ const axiosInstance = axios.create({
   baseURL: "https://jsonplaceholder.typicode.com",
 });
 
-class ApiClient<T> {
+class APIClient<T> {
   endpoint: string;
 
   constructor(endpoint: string) {
@@ -20,4 +20,4 @@ class ApiClient<T> {
   };
 }
 
-export default ApiClient;
+export default APIClient;
