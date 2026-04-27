@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import TasksContext from "./Tasks/tasksContext";
-import LoginStatus from "./LoginStatus";
+import LoginStatus from "./Auth/LoginStatus";
 
 const NavBar = () => {
   const { tasks } = useContext(TasksContext);
