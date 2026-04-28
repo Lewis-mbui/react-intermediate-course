@@ -1,12 +1,11 @@
 import { createBrowserRouter } from "react-router-dom";
-import HomePage from "./HomePage";
-import UserList from "./UserList";
-import ContactPage from "./ContactPage";
-import UserDetail from "./UserDetail";
-import Layout from "./Layout";
-import UsersPage from "./UsersPage";
 import ErrorPage from "./ErrorPage";
+import HomePage from "./HomePage";
+import Layout from "./Layout";
 import LoginPage from "./LoginPage";
+import UserDetail from "./UserDetail";
+import UsersPage from "./UsersPage";
+import PrivateRoutes from "./PrivateRoutes";
 
 const router = createBrowserRouter([
   {
@@ -16,6 +15,11 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       { path: "login", element: <LoginPage /> },
+    ],
+  },
+  {
+    element: <PrivateRoutes />,
+    children: [
       {
         path: "users",
         element: <UsersPage />,
